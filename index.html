@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<!-- Estilo Haulmer · Tema AndCo Light · Tokens AIRDS extraídos del Storybook (2026-05-05) -->
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portafolios del Ecosistema · Haulmer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* ── AIRDS · Theme AndCo Light (tokens semánticos) ── */
+    --theme-bg-primary: #1e293b;
+    --theme-bg-soft: #f1f5f9;
+    --theme-bg-softest: #f8fafc;
+    --theme-bg-low: #e2e8f0;
+    --theme-bg-mid: #cbd5e1;
+    --theme-bg-high: #adbbcf;
+    --theme-text-primary: #1e293b;
+    --theme-text-mid: #cbd5e1;
+    --theme-text-high: #adbbcf;
+    --theme-border-primary: #1e293b;
+    --theme-border-low: #e2e8f0;
+    --theme-border-mid: #cbd5e1;
+    --screen-base: #ffffff;
+    --screen-soft: #f1f5f9;
+    --screen-softest: #f8fafc;
+
+    /* ── Lynch (neutral primitive) ── */
+    --lynch-25: #fcfcfd;
+    --lynch-50: #f8fafc;
+    --lynch-100: #f1f5f9;
+    --lynch-200: #e2e8f0;
+    --lynch-300: #cbd5e1;
+    --lynch-400: #adbbcf;
+    --lynch-500: #64748b;
+    --lynch-600: #475569;
+    --lynch-700: #334155;
+    --lynch-800: #1e293b;
+    --lynch-900: #0f172a;
+
+    /* ── Acentos por estado de madurez (semánticos AIRDS) ── */
+    --status-focus: #16a34a;        /* green-600 — foco operativo 2026 */
+    --status-focus-soft: #dcfce7;
+    --status-active: #1e293b;       /* lynch-800 — en construcción */
+    --status-active-soft: #e2e8f0;
+    --status-near: #64748b;         /* lynch-500 — horizonte cercano */
+    --status-near-soft: #f1f5f9;
+    --status-far: #adbbcf;          /* lynch-400 — horizonte */
+    --status-far-soft: #f8fafc;
+
+    /* ── Tipografía ── */
+    --font-display: 'Rajdhani', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+
+    /* ── Forma ── */
+    --radius-card: 16px;
+    --radius-pill: 9999px;
+    --radius-chip: 6px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    font-family: var(--font-body);
+    color: var(--theme-text-primary);
+    background: var(--screen-base);
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.5;
+    height: 100%;
+  }
+
+  body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  /* ── Header ── */
+  .header {
+    padding: 32px 48px 24px;
+    border-bottom: 1px solid var(--theme-border-low);
+    background: var(--screen-base);
+  }
+  .header__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--lynch-500);
+    margin-bottom: 12px;
+  }
+  .header__eyebrow::before {
+    content: "";
+    width: 24px;
+    height: 1px;
+    background: var(--lynch-400);
+  }
+  .header h1 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(28px, 3vw, 40px);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    color: var(--theme-text-primary);
+  }
+  .header h1 em {
+    font-style: normal;
+    color: var(--lynch-400);
+    font-weight: 500;
+  }
+  .header__sub {
+    margin-top: 12px;
+    font-size: 15px;
+    color: var(--lynch-600);
+    max-width: 720px;
+  }
+
+  /* ── Layout principal ── */
+  .layout {
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 420px;
+    min-height: 0;
+  }
+  @media (max-width: 1100px) {
+    .layout { grid-template-columns: 1fr; }
+  }
+
+  /* ── Stage (canvas orbital) ── */
+  .stage {
+    position: relative;
+    background:
+      radial-gradient(circle at center, var(--screen-base) 0%, var(--screen-softest) 70%, var(--screen-soft) 100%);
+    overflow: hidden;
+    min-height: 640px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px;
+  }
+
+  .orbit-container {
+    position: relative;
+    width: 100%;
+    max-width: 720px;
+    aspect-ratio: 1 / 1;
+  }
+
+  /* anillos guía */
+  .ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    border-radius: 50%;
+    border: 1px dashed var(--theme-border-mid);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+  .ring--inner { width: 64%; height: 64%; opacity: 0.5; }
+  .ring--outer { width: 96%; height: 96%; opacity: 0.35; border-style: dotted; }
+
+  /* núcleo: Comercio (= Portafolio 01, cliqueable) */
+  .core {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 26%;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    background: var(--theme-bg-primary);
+    color: var(--screen-base);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    box-shadow: 0 4px 16px rgba(30, 41, 59, 0.18);
+    z-index: 4;
+    cursor: pointer;
+    border: 2px solid var(--theme-bg-primary);
+    transition: all 220ms cubic-bezier(.2,.8,.2,1);
+    padding: 4%;
+    font-family: var(--font-body);
+  }
+  .core:hover {
+    transform: translate(-50%, -50%) scale(1.04);
+    box-shadow: 0 8px 28px rgba(30, 41, 59, 0.28);
+  }
+  .core:focus-visible {
+    outline: 2px solid var(--status-focus);
+    outline-offset: 4px;
+  }
+  .core.is-active {
+    box-shadow:
+      0 0 0 4px var(--screen-base),
+      0 0 0 6px var(--status-focus),
+      0 12px 28px rgba(22, 163, 74, 0.22);
+    z-index: 6;
+    transform: translate(-50%, -50%) scale(1.04);
+  }
+  .core__label {
+    font-family: var(--font-body);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.7;
+    margin-bottom: 4px;
+  }
+  .core__title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(20px, 2.6vw, 30px);
+    line-height: 1;
+  }
+  .core__desc {
+    margin-top: 6px;
+    font-family: var(--font-body);
+    font-size: 11px;
+    opacity: 0.75;
+    max-width: 85%;
+    line-height: 1.3;
+  }
+
+  /* portafolios (botones orbitales) */
+  .portfolio {
+    position: absolute;
+    width: 22%;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    background: var(--screen-base);
+    border: 1.5px solid var(--lynch-300);
+    cursor: pointer;
+    transition: all 220ms cubic-bezier(.2,.8,.2,1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 4%;
+    z-index: 3;
+    color: var(--theme-text-primary);
+    font-family: var(--font-body);
+  }
+  .portfolio:focus-visible {
+    outline: 2px solid var(--theme-bg-primary);
+    outline-offset: 4px;
+  }
+  .portfolio__num {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--lynch-500);
+    margin-bottom: 2px;
+  }
+  .portfolio__name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(13px, 1.5vw, 16px);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+  }
+  .portfolio__status {
+    margin-top: 6px;
+    font-family: var(--font-body);
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--lynch-500);
+    line-height: 1.2;
+  }
+
+  /* hover */
+  .portfolio:hover {
+    transform: translate(var(--tx), var(--ty)) scale(1.06);
+    box-shadow: 0 8px 24px rgba(30, 41, 59, 0.16);
+    border-color: var(--theme-border-primary);
+    z-index: 5;
+  }
+
+  /* selección activa: halo doble que funciona sobre cualquier estado */
+  .portfolio.is-active {
+    box-shadow:
+      0 0 0 4px var(--screen-base),
+      0 0 0 6px var(--theme-bg-primary),
+      0 12px 28px rgba(30, 41, 59, 0.18);
+    z-index: 5;
+    transform: translate(0,0) scale(1.04);
+  }
+  .portfolio.is-active.portfolio--focus {
+    box-shadow:
+      0 0 0 4px var(--screen-base),
+      0 0 0 6px var(--status-focus),
+      0 12px 28px rgba(22, 163, 74, 0.18);
+  }
+
+  /* estados de madurez */
+  .portfolio--focus {
+    border-color: var(--status-focus);
+    background: var(--status-focus-soft);
+    border-width: 2px;
+  }
+  .portfolio--focus .portfolio__name { color: var(--lynch-900); }
+  .portfolio--focus .portfolio__status { color: var(--status-focus); font-weight: 600; }
+
+  .portfolio--active {
+    border-color: var(--status-active);
+    border-width: 1.75px;
+  }
+
+  .portfolio--near .portfolio__name { color: var(--lynch-700); }
+  .portfolio--near { border-style: solid; }
+
+  .portfolio--far {
+    border-style: dashed;
+    border-color: var(--lynch-400);
+    background: var(--screen-softest);
+  }
+  .portfolio--far .portfolio__name { color: var(--lynch-600); }
+
+  /* conectores SVG */
+  .connectors {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .connector {
+    stroke: var(--lynch-300);
+    stroke-width: 1;
+    fill: none;
+    transition: stroke 200ms ease, stroke-width 200ms ease;
+  }
+  .connector--focus { stroke: var(--status-focus); stroke-width: 1.5; }
+  .connector--active { stroke: var(--lynch-600); }
+  .connector--far { stroke-dasharray: 3 4; }
+  .connector.is-active {
+    stroke: var(--theme-bg-primary);
+    stroke-width: 2;
+    stroke-dasharray: none;
+  }
+  .connector--focus.is-active {
+    stroke: var(--status-focus);
+    stroke-width: 2.5;
+  }
+
+  /* ── Detalle (panel derecho) ── */
+  .detail {
+    border-left: 1px solid var(--theme-border-low);
+    background: var(--screen-base);
+    padding: 32px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  @media (max-width: 1100px) {
+    .detail { border-left: none; border-top: 1px solid var(--theme-border-low); }
+  }
+
+  .detail__empty {
+    color: var(--lynch-500);
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  .detail__empty strong {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 17px;
+    color: var(--theme-text-primary);
+    margin-bottom: 8px;
+  }
+
+  .detail__num {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 8px;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--lynch-500);
+    margin-bottom: 8px;
+  }
+  .detail__num span {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 22px;
+    color: var(--theme-text-primary);
+    letter-spacing: -0.01em;
+  }
+  .detail__title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 32px;
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+    color: var(--theme-text-primary);
+    margin-bottom: 12px;
+  }
+  .detail__actor {
+    font-size: 13px;
+    color: var(--lynch-500);
+    margin-bottom: 20px;
+  }
+  .detail__actor strong {
+    color: var(--theme-text-primary);
+    font-weight: 500;
+  }
+
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .status-pill::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  .status-pill--focus { background: var(--status-focus-soft); color: var(--status-focus); }
+  .status-pill--active { background: var(--status-active-soft); color: var(--status-active); }
+  .status-pill--near { background: var(--status-near-soft); color: var(--status-near); }
+  .status-pill--far { background: var(--status-far-soft); color: var(--status-near); }
+
+  .detail__desc {
+    font-size: 15px;
+    color: var(--lynch-700);
+    line-height: 1.6;
+    margin-bottom: 24px;
+  }
+
+  .detail__section {
+    margin-bottom: 20px;
+  }
+  .detail__section h3 {
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--lynch-500);
+    margin-bottom: 10px;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .chip {
+    display: inline-block;
+    padding: 5px 10px;
+    background: var(--screen-soft);
+    border: 1px solid var(--theme-border-low);
+    border-radius: var(--radius-chip);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--lynch-700);
+  }
+  .chip--primary {
+    background: var(--theme-bg-primary);
+    color: var(--screen-base);
+    border-color: var(--theme-bg-primary);
+  }
+  .chip--weak {
+    background: var(--screen-base);
+    color: var(--lynch-500);
+    border-color: var(--lynch-200);
+    font-weight: 400;
+  }
+  .chip--ghost {
+    background: transparent;
+    color: var(--lynch-500);
+    border-style: dashed;
+    border-color: var(--lynch-300);
+  }
+
+  .detail__bridge {
+    margin-top: 8px;
+    padding: 12px 14px;
+    background: var(--screen-softest);
+    border-left: 2px solid var(--lynch-400);
+    font-size: 13px;
+    color: var(--lynch-600);
+    line-height: 1.5;
+  }
+  .detail__bridge strong { color: var(--theme-text-primary); font-weight: 500; }
+
+  /* ── Legend ── */
+  .legend {
+    padding: 16px 32px;
+    border-top: 1px solid var(--theme-border-low);
+    background: var(--screen-softest);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    align-items: center;
+    font-size: 12px;
+    color: var(--lynch-600);
+  }
+  .legend__title {
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--lynch-500);
+  }
+  .legend__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .legend__swatch {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 1.5px solid var(--lynch-300);
+    background: var(--screen-base);
+  }
+  .legend__swatch--focus { border-color: var(--status-focus); border-width: 2px; background: var(--status-focus-soft); }
+  .legend__swatch--active { border-color: var(--status-active); border-width: 1.75px; }
+  .legend__swatch--near { border-color: var(--lynch-500); }
+  .legend__swatch--far { border-style: dashed; border-color: var(--lynch-400); }
+
+  /* footer */
+  .footer {
+    padding: 12px 32px 16px;
+    font-size: 11px;
+    color: var(--lynch-500);
+    background: var(--screen-base);
+    border-top: 1px solid var(--theme-border-low);
+    letter-spacing: 0.02em;
+  }
+  .footer span { color: var(--lynch-400); }
+
+  /* responsive: en pantallas pequeñas, los planetas se simplifican */
+  @media (max-width: 640px) {
+    .header { padding: 24px 20px 16px; }
+    .stage { min-height: 480px; padding: 16px; }
+    .detail { padding: 20px; }
+    .legend { padding: 12px 20px; gap: 14px; }
+    .portfolio__status { display: none; }
+    .core__desc { display: none; }
+    .core__label { font-size: 9px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <span class="header__eyebrow">Marco estratégico del producto · §3.2</span>
+  <h1>Portafolios del <em>Ecosistema Haulmer</em></h1>
+  <p class="header__sub">Seis Actores del Comercio, seis Portafolios. Cada Portafolio agrupa las soluciones que el Ecosistema construye o construirá para ese Actor. El Comercio está al centro: todos los demás se definen en relación a él.</p>
+</header>
+
+<main class="layout">
+
+  <section class="stage" aria-label="Diagrama orbital de Portafolios">
+    <div class="orbit-container" id="orbit">
+      <div class="ring ring--outer"></div>
+      <div class="ring ring--inner"></div>
+
+      <!-- conectores (SVG) -->
+      <svg class="connectors" viewBox="0 0 100 100" preserveAspectRatio="none" id="connectors" aria-hidden="true"></svg>
+
+      <!-- núcleo: Comercio (= Portafolio Comercios, cliqueable como los demás) -->
+      <button type="button" class="core" id="core" aria-label="Portafolio 1: Comercios, foco operativo">
+        <span class="core__label">Núcleo · Foco 2026</span>
+        <span class="core__title">Comercio</span>
+        <span class="core__desc">El actor central que el Ecosistema atiende</span>
+      </button>
+
+      <!-- los portafolios restantes se inyectan aquí -->
+    </div>
+  </section>
+
+  <aside class="detail" id="detail" aria-live="polite">
+    <div class="detail__empty" id="detail-empty">
+      <strong>Explora el Ecosistema</strong>
+      Pasa el cursor o toca un Portafolio para ver su descripción, estado, marcas asociadas y los Dominios que cubre.
+      <br><br>
+      El <strong style="color: var(--status-focus); display:inline; margin:0;">Portafolio Comercios</strong> es el foco operativo 2026 — concentra el grueso del producto vivo. Los otros cinco son horizonte estratégico de distinta cercanía.
+    </div>
+  </aside>
+
+</main>
+
+<div class="legend" aria-label="Leyenda de estados">
+  <span class="legend__title">Estado</span>
+  <span class="legend__item"><span class="legend__swatch legend__swatch--focus"></span>Foco operativo 2026</span>
+  <span class="legend__item"><span class="legend__swatch legend__swatch--active"></span>En construcción</span>
+  <span class="legend__item"><span class="legend__swatch legend__swatch--near"></span>Horizonte cercano</span>
+  <span class="legend__item"><span class="legend__swatch legend__swatch--far"></span>Horizonte</span>
+</div>
+
+<footer class="footer">
+  Diagrama de exploración · Tema AndCo Light · AIRDS v1 <span>·</span> Fuente: Marco estratégico del producto, §3.2
+</footer>
+
+<script>
+  // ── Datos: los 6 Portafolios extraídos de §3.2 ──
+  // Marcas: { name, role } donde role ∈ 'primary' | 'normal' | 'weak'
+  const portafolios = [
+    {
+      id: 1,
+      name: "Comercios",
+      actor: "El comercio mismo",
+      status: "focus",
+      statusLabel: "Foco operativo",
+      desc: "Verticales, Módulos y Capacidades para que un comercio venda, opere, gestione, crezca y se financie. El detalle del marco vive aquí.",
+      brands: [
+        { name: "TUU", role: "primary" },
+        { name: "OpenFactura", role: "normal" },
+        { name: "Apanio", role: "normal" },
+        { name: "Chilefirmas", role: "normal" },
+        { name: "SuperApp", role: "weak" }
+      ],
+      domains: ["Vender", "Operar", "Gestionar", "Crecer", "Financiar"],
+      bridge: null
+    },
+    {
+      id: 2,
+      name: "Clientes Finales",
+      actor: "Quienes compran al comercio",
+      status: "active",
+      statusLabel: "En construcción",
+      desc: "SuperApp como aplicación de consumidor que conecta con los comercios del Ecosistema. Futura extensión de AndCo. como cuenta personal.",
+      brands: [
+        { name: "SuperApp", role: "primary" },
+        { name: "AndCo.", role: "normal" },
+        { name: "TUU", role: "normal" }
+      ],
+      domains: [],
+      bridge: "Primer puente explícito con Comercios: la capacidad de Fidelización se apoya operacionalmente en SuperApp y se configura desde TUU."
+    },
+    {
+      id: 3,
+      name: "Proveedores",
+      actor: "Quienes abastecen al comercio",
+      status: "near",
+      statusLabel: "Horizonte cercano",
+      desc: "Soluciones para los proveedores que abastecen a los comercios. Aún no hay soluciones específicas; el espacio se está mapeando.",
+      brands: [],
+      domains: [],
+      bridge: null
+    },
+    {
+      id: 4,
+      name: "Colaboradores",
+      actor: "Quienes trabajan en el comercio",
+      status: "far",
+      statusLabel: "Horizonte",
+      desc: "Personas que trabajan en los comercios. Portafolio reservado para futuras soluciones orientadas al equipo del comercio.",
+      brands: [],
+      domains: [],
+      bridge: null
+    },
+    {
+      id: 5,
+      name: "Distribuidores",
+      actor: "Intermediarios entre comercio y cliente",
+      status: "far",
+      statusLabel: "Horizonte",
+      desc: "Actores intermedios entre los comercios y sus clientes. Portafolio reservado para soluciones logísticas y de distribución.",
+      brands: [],
+      domains: [],
+      bridge: null
+    },
+    {
+      id: 6,
+      name: "Accionistas",
+      actor: "Inversionistas y dueños del comercio",
+      status: "far",
+      statusLabel: "Horizonte",
+      desc: "Inversionistas y dueños de los comercios. Portafolio reservado para soluciones de gobernanza, reportería patrimonial y análisis de inversión.",
+      brands: [],
+      domains: [],
+      bridge: null
+    }
+  ];
+
+  // ── Posiciones orbitales para los 5 portafolios no-Comercios ──
+  // Distribuidos en 5 puntos cardinales empezando arriba (270°), cada 72°
+  const angles = [270, 342, 54, 126, 198];
+  const RADIUS = 39;
+
+  function polarToXY(angleDeg) {
+    const rad = (angleDeg * Math.PI) / 180;
+    return {
+      x: 50 + RADIUS * Math.cos(rad),
+      y: 50 + RADIUS * Math.sin(rad)
+    };
+  }
+
+  // ── Inyectar planetas ──
+  const orbit = document.getElementById('orbit');
+  const connectors = document.getElementById('connectors');
+  const detail = document.getElementById('detail');
+  const detailEmpty = document.getElementById('detail-empty');
+  const coreEl = document.getElementById('core');
+
+  // Comercios va al núcleo; el resto al perímetro
+  const corePortfolio = portafolios.find(p => p.id === 1);
+  const orbitPortfolios = portafolios.filter(p => p.id !== 1);
+
+  orbitPortfolios.forEach((p, i) => {
+    const { x, y } = polarToXY(angles[i]);
+
+    // Conector
+    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    line.setAttribute('x1', 50);
+    line.setAttribute('y1', 50);
+    line.setAttribute('x2', x);
+    line.setAttribute('y2', y);
+    line.setAttribute('class', `connector connector--${p.status}`);
+    line.setAttribute('data-target', p.id);
+    line.setAttribute('vector-effect', 'non-scaling-stroke');
+    connectors.appendChild(line);
+
+    // Botón portafolio
+    const btn = document.createElement('button');
+    btn.className = `portfolio portfolio--${p.status}`;
+    btn.style.left = `calc(${x}% - 11%)`;
+    btn.style.top  = `calc(${y}% - 11%)`;
+    btn.setAttribute('aria-label', `Portafolio ${p.id}: ${p.name}, estado: ${p.statusLabel}`);
+    btn.dataset.id = p.id;
+    btn.innerHTML = `
+      <span class="portfolio__num">${String(p.id).padStart(2,'0')}</span>
+      <span class="portfolio__name">${p.name}</span>
+      <span class="portfolio__status">${p.statusLabel}</span>
+    `;
+    btn.addEventListener('mouseenter', () => showDetail(p, btn));
+    btn.addEventListener('focus', () => showDetail(p, btn));
+    btn.addEventListener('click', () => showDetail(p, btn, true));
+    orbit.appendChild(btn);
+  });
+
+  // Conectar el núcleo (Comercios) — se comporta como un planeta más
+  coreEl.addEventListener('mouseenter', () => showDetail(corePortfolio, coreEl));
+  coreEl.addEventListener('focus', () => showDetail(corePortfolio, coreEl));
+  coreEl.addEventListener('click', () => showDetail(corePortfolio, coreEl, true));
+  coreEl.addEventListener('mouseleave', () => {
+    if (!isPinned) { clearActive(); renderEmpty(); }
+  });
+
+  let activeBtn = null;
+  let isPinned = false;
+
+  function showDetail(p, btn, pin = false) {
+    if (isPinned && !pin) return; // si hay uno fijado por click, hover no lo cambia
+    if (pin) {
+      // toggle pin
+      if (activeBtn === btn && isPinned) {
+        isPinned = false;
+        clearActive();
+        return;
+      }
+      isPinned = true;
+    }
+    clearActive();
+    activeBtn = btn;
+    btn.classList.add('is-active');
+    // resaltar conector correspondiente
+    const line = connectors.querySelector(`[data-target="${p.id}"]`);
+    if (line) line.classList.add('is-active');
+
+    renderDetail(p);
+  }
+
+  function clearActive() {
+    if (activeBtn) activeBtn.classList.remove('is-active');
+    connectors.querySelectorAll('.connector').forEach(l => l.classList.remove('is-active'));
+    activeBtn = null;
+  }
+
+  // hover-out: si no hay pin, vuelve al estado inicial
+  document.querySelectorAll('.portfolio').forEach(b => {
+    b.addEventListener('mouseleave', () => {
+      if (!isPinned) {
+        clearActive();
+        renderEmpty();
+      }
+    });
+  });
+
+  function renderDetail(p) {
+    const statusPill = `<span class="status-pill status-pill--${p.status}">${p.statusLabel}</span>`;
+
+    const brandsBlock = p.brands.length
+      ? `<div class="detail__section">
+           <h3>Marcas asociadas</h3>
+           <div class="chips">
+             ${p.brands.map(b => `<span class="chip chip--${b.role}">${b.name}</span>`).join('')}
+           </div>
+         </div>`
+      : `<div class="detail__section">
+           <h3>Marcas asociadas</h3>
+           <div class="chips"><span class="chip chip--ghost">Aún no definidas</span></div>
+         </div>`;
+
+    const domainsBlock = p.domains.length
+      ? `<div class="detail__section">
+           <h3>Dominios cubiertos</h3>
+           <div class="chips">
+             ${p.domains.map(d => `<span class="chip">${d}</span>`).join('')}
+           </div>
+         </div>`
+      : '';
+
+    const bridgeBlock = p.bridge
+      ? `<div class="detail__bridge"><strong>Conexión con Comercios:</strong> ${p.bridge}</div>`
+      : '';
+
+    detail.innerHTML = `
+      <div class="detail__num">Portafolio <span>${String(p.id).padStart(2,'0')}</span></div>
+      <h2 class="detail__title">${p.name}</h2>
+      <p class="detail__actor">Actor: <strong>${p.actor}</strong></p>
+      ${statusPill}
+      <p class="detail__desc">${p.desc}</p>
+      ${domainsBlock}
+      ${brandsBlock}
+      ${bridgeBlock}
+    `;
+  }
+
+  function renderEmpty() {
+    detail.innerHTML = '';
+    detail.appendChild(detailEmpty);
+  }
+
+  // click fuera de planetas: liberar pin
+  document.querySelector('.stage').addEventListener('click', (e) => {
+    if (!e.target.closest('.portfolio')) {
+      isPinned = false;
+      clearActive();
+      renderEmpty();
+    }
+  });
+
+  // teclado: ESC libera pin
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      isPinned = false;
+      clearActive();
+      renderEmpty();
+    }
+  });
+</script>
+
+</body>
+</html>
