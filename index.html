@@ -588,8 +588,8 @@
       <svg class="connectors" viewBox="0 0 100 100" preserveAspectRatio="none" id="connectors" aria-hidden="true"></svg>
 
       <!-- núcleo: Comercio (= Portafolio Comercios, cliqueable como los demás) -->
-      <button type="button" class="core" id="core" aria-label="Portafolio 1: Comercios, foco operativo">
-        <span class="core__label">Núcleo · Foco 2026</span>
+      <button type="button" class="core" id="core" aria-label="Portafolio 1: Comercios, en maduración">
+        <span class="core__label">Núcleo · En maduración</span>
         <span class="core__title">Comercio</span>
         <span class="core__desc">El actor central que el Ecosistema atiende</span>
       </button>
@@ -603,7 +603,7 @@
       <strong>Explora el Ecosistema</strong>
       Pasa el cursor o toca un Portafolio para ver su descripción, estado, marcas asociadas y los Dominios que cubre.
       <br><br>
-      El <strong style="color: var(--status-focus); display:inline; margin:0;">Portafolio Comercios</strong> es el foco operativo 2026 — concentra el grueso del producto vivo. Los otros cinco son horizonte estratégico de distinta cercanía.
+      El <strong style="color: var(--status-focus); display:inline; margin:0;">Portafolio Comercios</strong> está en maduración — concentra el grueso del producto vivo. Los otros cinco son horizonte estratégico de distinta cercanía.
     </div>
   </aside>
 
@@ -611,10 +611,10 @@
 
 <div class="legend" aria-label="Leyenda de estados">
   <span class="legend__title">Estado</span>
-  <span class="legend__item"><span class="legend__swatch legend__swatch--focus"></span>Foco operativo 2026</span>
+  <span class="legend__item"><span class="legend__swatch legend__swatch--focus"></span>En maduración</span>
   <span class="legend__item"><span class="legend__swatch legend__swatch--active"></span>En construcción</span>
   <span class="legend__item"><span class="legend__swatch legend__swatch--near"></span>Horizonte cercano</span>
-  <span class="legend__item"><span class="legend__swatch legend__swatch--far"></span>Horizonte</span>
+  <span class="legend__item"><span class="legend__swatch legend__swatch--far"></span>Visión futura</span>
 </div>
 
 <footer class="footer">
@@ -630,13 +630,14 @@
       name: "Comercios",
       actor: "El comercio mismo",
       status: "focus",
-      statusLabel: "Foco operativo",
-      desc: "Verticales, Módulos y Capacidades para que un comercio venda, opere, gestione, crezca y se financie. El detalle del marco vive aquí.",
+      statusLabel: "En maduración",
+      desc: "Soluciones para negocios que venden, operan, gestionan, crecen y se financian sobre nuestro Ecosistema.",
       brands: [
         { name: "TUU", role: "primary" },
         { name: "OpenFactura", role: "normal" },
         { name: "Apanio", role: "normal" },
         { name: "Chilefirmas", role: "normal" },
+        { name: "AndCo.", role: "normal" },
         { name: "SuperApp", role: "weak" }
       ],
       domains: ["Vender", "Operar", "Gestionar", "Crecer", "Financiar"],
@@ -648,11 +649,11 @@
       actor: "Quienes compran al comercio",
       status: "active",
       statusLabel: "En construcción",
-      desc: "SuperApp como aplicación de consumidor que conecta con los comercios del Ecosistema. Futura extensión de AndCo. como cuenta personal.",
+      desc: "Soluciones para personas que consumen en los comercios del Ecosistema — SuperApp como puente de fidelización y extensión de AndCo. como cuenta personal.",
       brands: [
         { name: "SuperApp", role: "primary" },
         { name: "AndCo.", role: "normal" },
-        { name: "TUU", role: "normal" }
+        { name: "TUU", role: "weak" }
       ],
       domains: [],
       bridge: "Primer puente explícito con Comercios: la capacidad de Fidelización se apoya operacionalmente en SuperApp y se configura desde TUU."
@@ -663,7 +664,7 @@
       actor: "Quienes abastecen al comercio",
       status: "near",
       statusLabel: "Horizonte cercano",
-      desc: "Soluciones para los proveedores que abastecen a los comercios. Aún no hay soluciones específicas; el espacio se está mapeando.",
+      desc: "Soluciones de digitalización del abastecimiento y la información, pagos B2B y financiamiento.",
       brands: [],
       domains: [],
       bridge: null
@@ -673,8 +674,8 @@
       name: "Colaboradores",
       actor: "Quienes trabajan en el comercio",
       status: "far",
-      statusLabel: "Horizonte",
-      desc: "Personas que trabajan en los comercios. Portafolio reservado para futuras soluciones orientadas al equipo del comercio.",
+      statusLabel: "Visión futura",
+      desc: "Soluciones para personas que operan dentro de los comercios — Acceso a beneficios, créditos y herramientas de productividad.",
       brands: [],
       domains: [],
       bridge: null
@@ -684,19 +685,19 @@
       name: "Distribuidores",
       actor: "Intermediarios entre comercio y cliente",
       status: "far",
-      statusLabel: "Horizonte",
-      desc: "Actores intermedios entre los comercios y sus clientes. Portafolio reservado para soluciones logísticas y de distribución.",
+      statusLabel: "Visión futura",
+      desc: "Soluciones para actores intermediarios que conectan la oferta con la demanda local.",
       brands: [],
       domains: [],
       bridge: null
     },
     {
       id: 6,
-      name: "Accionistas",
+      name: "Inversionistas",
       actor: "Inversionistas y dueños del comercio",
       status: "far",
-      statusLabel: "Horizonte",
-      desc: "Inversionistas y dueños de los comercios. Portafolio reservado para soluciones de gobernanza, reportería patrimonial y análisis de inversión.",
+      statusLabel: "Visión futura",
+      desc: "Soluciones para quienes invierten en negocios emergentes — Marketplace Financiero, Crowdfunding.",
       brands: [],
       domains: [],
       bridge: null
